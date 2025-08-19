@@ -1,0 +1,90 @@
+# Full Simple University Management System in Python
+
+students = []
+faculty = []
+courses = []
+
+# ---------------- Student Section ----------------
+def add_student():
+    sid = input("Enter Student ID: ")
+    name = input("Enter Student Name: ")
+    program = input("Enter Program: ")
+    students.append([sid, name, program])
+    print("✅ Student added!\n")
+
+def view_students():
+    if not students:
+        print("No students yet.\n")
+    else:
+        print("\n--- Student List ---")
+        for s in students:
+            print(f"ID: {s[0]}, Name: {s[1]}, Program: {s[2]}")
+        print()
+
+# ---------------- Faculty Section ----------------
+def add_faculty():
+    fid = input("Enter Faculty ID: ")
+    name = input("Enter Faculty Name: ")
+    dept = input("Enter Department: ")
+    faculty.append([fid, name, dept])
+    print("✅ Faculty added!\n")
+
+def view_faculty():
+    if not faculty:
+        print("No faculty yet.\n")
+    else:
+        print("\n--- Faculty List ---")
+        for f in faculty:
+            print(f"ID: {f[0]}, Name: {f[1]}, Dept: {f[2]}")
+        print()
+
+# ---------------- Course Section ----------------
+def add_course():
+    code = input("Enter Course Code: ")
+    title = input("Enter Course Title: ")
+    credits = input("Enter Credits: ")
+    courses.append([code, title, credits])
+    print("✅ Course added!\n")
+
+def view_courses():
+    if not courses:
+        print("No courses yet.\n")
+    else:
+        print("\n--- Course List ---")
+        for c in courses:
+            print(f"Code: {c[0]}, Title: {c[1]}, Credits: {c[2]}")
+        print()
+
+# ---------------- Main Menu ----------------
+def main():
+    while True:
+        print("===== University Management System =====")
+        print("1. Add Student")
+        print("2. View Students")
+        print("3. Add Faculty")
+        print("4. View Faculty")
+        print("5. Add Course")
+        print("6. View Courses")
+        print("7. Exit")
+        choice = input("Enter choice: ")
+
+        if choice == '1':
+            add_student()
+        elif choice == '2':
+            view_students()
+        elif choice == '3':
+            add_faculty()
+        elif choice == '4':
+            view_faculty()
+        elif choice == '5':
+            add_course()
+        elif choice == '6':
+            view_courses()
+        elif choice == '7':
+            print("🚪 Exiting Program...")
+            break
+        else:
+            print("⚠ Invalid choice!\n")
+
+if __name__ == "__main__":
+    main()
